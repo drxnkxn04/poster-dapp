@@ -1,0 +1,17 @@
+# Node
+node_modules/
+.next/
+dist/
+out/
+
+# Env
+.env
+.env.local
+
+# Hardhat
+artifacts/
+cache/
+
+# OS
+.DS_Store
+Thumbs.db
