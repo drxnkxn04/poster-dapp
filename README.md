@@ -1,23 +1,22 @@
 Скрипт для запуска
-Remove-Item -Recurse -Force artifacts
-
-Remove-Item -Recurse -Force cache
-
-Remove-Item -Recurse -Force ignition\deployments
-
+1. Запуск смарт-контракта (poster-contract)
+Перейти в папку контракта
+cd C:\Users\ivanv\poster-project\poster-contract
+Установить зависимости (один раз)
+npm install
+Запустить тесты
 npx hardhat test
-
-npx hardhat compile
-
+(Это не запускает сайт, а проверяет, что контракт рабочий)
+2. Деплой контракта (если нужен заново)
+Делается не каждый раз, а только если хочешь новый адрес
 npx hardhat ignition deploy ignition/modules/Poster-deploy.ts --network sepolia
-
-Добавить в poster-ui/app/page.tsx АДРЕС-КОНТРАКТА в POSTER_ADRESS
-
-npx hardhat verify --network sepolia АДРЕС-КОНТРАКТА
-
-cd poster-ui
-
+3. Запуск пользовательского интерфейса
+Перейти в папку UI
+cd C:\Users\ivanv\poster-project\poster-ui
+npm install
+Запустить сайт
 npm run dev
 
+-> https://localhost:3000
 Кран
 https://cloud.google.com/application/web3/faucet/ethereum/sepolia
